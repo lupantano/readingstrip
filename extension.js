@@ -192,7 +192,7 @@ export default class ReadingStrip extends Extension {
 	this.onSettingsChanged();
 
         if (this._settings.get_boolean('enabled')) {
-            this._buttonSwitchItem.setToggleState(!this.sMiddle.visible);
+            this._buttonSwitchItem.toggle();
         }
         
         // synchronize hot key enable/disable
@@ -201,10 +201,7 @@ export default class ReadingStrip extends Extension {
             this._settings,
             Meta.KeyBindingFlags.NONE,
             Shell.ActionMode.NORMAL,
-            () => {
-                this._buttonSwitchItem.setToggleState(!this.sMiddle.visible);
-                this.updateIcon();
-            }
+            () => this._buttonSwitchItem.toggle()
         );
 
 	// synchronize hot key lock/unlock
